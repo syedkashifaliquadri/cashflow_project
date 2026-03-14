@@ -1,0 +1,29 @@
+<html>
+
+<head>
+    <title>Cashflow Processor</title>
+</head>
+
+<body>
+
+<h2>Upload Employee CSV</h2>
+
+<form method="post" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    {{ form }}
+
+    <br><br>
+
+    <button type="submit">Process</button>
+
+</form>
+
+<br>
+
+<a href="/history/">View Execution History</a>
+
+</body>
+
+</html>

@@ -1,0 +1,62 @@
+<html>
+
+<head>
+    <title>Execution History</title>
+</head>
+
+<body>
+
+<h2>Execution History</h2>
+
+<table border="1">
+
+    <tr>
+        <th>ID</th>
+        <th>Input File</th>
+        <th>Output File</th>
+        <th>Rows In</th>
+        <th>Rows Out</th>
+        <th>Status</th>
+        <th>Date</th>
+    </tr>
+
+    {% for e in executions %}
+
+        <tr>
+
+            <td>{{ e.id }}</td>
+
+            <td>
+                <a href="{{ e.input_file.url }}" download>
+                    {{ e.input_file.name|cut:"inputs/" }}
+                </a>
+            </td>
+
+            <td>
+                {% if e.output_file %}
+                    <a href="{{ e.output_file.url }}" download>
+                        {{ e.output_file.name|cut:"outputs/" }}
+                    </a>
+                {% else %}
+                    Not Generated
+                {% endif %}
+            </td>
+
+            <td>{{ e.rows_input }}</td>
+            <td>{{ e.rows_output }}</td>
+            <td>{{ e.status }}</td>
+            <td>{{ e.created_at }}</td>
+
+        </tr>
+
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="/">Upload New File</a>
+
+</body>
+
+</html>
